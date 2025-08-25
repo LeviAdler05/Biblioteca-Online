@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Biblioteca Online - Sistema Completo</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --dark: #1e293b;
+            --white: #ffffff;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--dark);
+        }
+        
+        /* Header */
+        .header {
+            background: var(--white);
+            box-shadow: var(--shadow);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-weight: 500;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+        
+        /* Main Content */
+        .main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        /* Dashboard */
+        .dashboard {
+            background: var(--white);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-title {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .dashboard-subtitle {
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        /* Sections */
+        .section {
+            background: var(--white);
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        /* Books Grid */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .book-card {
+            background: var(--light);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary);
+        }
+        
+        .book-cover {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary), var(--primary-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+        }
+        
+        .book-info {
+            padding: 1.5rem;
+        }
+        
+        .book-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .book-author {
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+        
+        .book-status {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .status-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        
+        .status-available {
+            background: #dcfce7;
+            color: #166534;
+        }
+        
+        .status-unavailable {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+        
+        .book-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-sm {
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+        }
+        
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--light);
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        /* Search */
+        .search-container {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+        }
+        
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            align-items: end;
+        }
+        
+        .search-input {
+            flex: 1;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+            }
+            
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .search-form {
+                flex-direction: column;
+            }
+            
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Hidden sections */
+        .hidden {
+            display: none;
+        }
+        
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: var(--secondary);
+        }
+        
+        /* Notifications */
+        .notification {
+            position: fixed;
+            top: 1rem;
+            right: 1rem;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            color: var(--white);
+            font-weight: 500;
+            z-index: 1000;
+            transform: translateX(100%);
+            transition: transform 0.3s;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: var(--success);
+        }
+        
+        .notification.error {
+            background: var(--danger);
+        }
+        
+        .notification.warning {
+            background: var(--warning);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo" onclick="showSection('dashboard')">
+                <i class="fas fa-book-open"></i> Biblioteca Online
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+                <li><a href="#" onclick="showSection('books')">Livros</a></li>
+                <li><a href="#" onclick="showSection('loans')">Empréstimos</a></li>
+                <li><a href="#" onclick="showSection('reservations')">Reservas</a></li>
+                <li><a href="#" onclick="showSection('profile')">Perfil</a></li>
+            </ul>
+            
+            <div class="auth-buttons" id="authButtons">
+                <button class="btn btn-outline" onclick="showSection('login')">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+                <button class="btn btn-primary" onclick="showSection('register')">
+                    <i class="fas fa-user-plus"></i> Cadastrar
+                </button>
+            </div>
+            
+            <div class="auth-buttons hidden" id="userInfo">
+                <span id="userName">Usuário</span>
+                <button class="btn btn-outline" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <!-- Dashboard Section -->
+        <section id="dashboard" class="section">
+            <div class="dashboard-header">
+                <h1 class="dashboard-title">Bem-vindo à Biblioteca Online</h1>
+                <p class="dashboard-subtitle">Gerencie seus livros, empréstimos e reservas de forma simples e eficiente</p>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalBooks">0</div>
+                    <div class="stat-label">Total de Livros</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="availableBooks">0</div>
+                    <div class="stat-label">Livros Disponíveis</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeLoans">0</div>
+                    <div class="stat-label">Empréstimos Ativos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingReservations">0</div>
+                    <div class="stat-label">Reservas Pendentes</div>
+                </div>
+            </div>
+            
+            <div class="section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-star"></i> Livros em Destaque
+                    </h2>
+                </div>
+                <div class="books-grid" id="featuredBooks">
+                    <!-- Featured books will be loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Books Section -->
+        <section id="books" class="section hidden">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-books"></i> Catálogo de Livros
+                </h2>
+            </div>
+            
+            <div class="search-container">
+                <form class="search-form" onsubmit="searchBooks(event)">
+                    <div class="form-group search-input">
+                        <label class="form-label">Buscar livros</label>
+                        <input type="text" class="form-input" id="searchInput" placeholder="Digite o título, autor ou ISBN...">
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-search"></i> Buscar
+                    </button>
+                </form>
+            </div>
+            
+            <div class="books-grid" id="booksGrid">
+                <!-- Books will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Loans Section -->
+        <section id="loans" class="section hidden">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-handshake"></i> Meus Empréstimos
+                </h2>
+            </div>
+            
+            <div id="loansContent">
+                <!-- Loans will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Reservations Section -->
+        <section id="reservations" class="section hidden">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-clock"></i> Minhas Reservas
+                </h2>
+            </div>
+            
+            <div id="reservationsContent">
+                <!-- Reservations will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section hidden">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-user"></i> Meu Perfil
+                </h2>
+            </div>
+            
+            <div id="profileContent">
+                <!-- Profile content will be loaded here -->
+            </div>
+        </section>
+
+        <!-- Login Section -->
+        <section id="login" class="section hidden">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </h2>
+            </div>
+            
+            <form onsubmit="login(event)" style="max-width: 400px; margin: 0 auto;">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Senha</label>
+                    <input type="password" class="form-input" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-sign-in-alt"></i> Entrar
+                </button>
+            </form>
+        </section>
+
+        <!-- Register Section -->
+        <section id="register" class="section hidden">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-user-plus"></i> Cadastro
+                </h2>
+            </div>
+            
+            <form onsubmit="register(event)" style="max-width: 400px; margin: 0 auto;">
+                <div class="form-group">
+                    <label class="form-label">Nome</label>
+                    <input type="text" class="form-input" id="registerName" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="registerEmail" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Senha</label>
+                    <input type="password" class="form-input" id="registerPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    <i class="fas fa-user-plus"></i> Cadastrar
+                </button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer"></div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let authToken = localStorage.getItem('authToken');
+        
+        // API Base URL - CORRIGIDO para usar o prefixo /api
+        const API_BASE = 'http://localhost:3000/api';
+        
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            if (authToken) {
+                loadUserProfile();
+            }
+            loadDashboard();
+        });
+        
+        // Navigation
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            // Load section content
+            switch(sectionId) {
+                case 'dashboard':
+                    loadDashboard();
+                    break;
+                case 'books':
+                    loadBooks();
+                    break;
+                case 'loans':
+                    loadLoans();
+                    break;
+                case 'reservations':
+                    loadReservations();
+                    break;
+                case 'profile':
+                    loadProfile();
+                    break;
+            }
+        }
+        
+        // API Functions
+        async function apiCall(endpoint, options = {}) {
+            const url = `${API_BASE}${endpoint}`;
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(authToken && { 'Authorization': `Bearer ${authToken}` })
+                },
+                ...options
+            };
+            
+            try {
+                const response = await fetch(url, config);
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.message || 'Erro na requisição');
+                }
+                
+                return data;
+            } catch (error) {
+                showNotification(error.message, 'error');
+                throw error;
+            }
+        }
+        
+        // Authentication
+        async function login(event) {
+            event.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            try {
+                const data = await apiCall('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ email, password })
+                });
+                
+                authToken = data.token;
+                localStorage.setItem('authToken', authToken);
+                currentUser = data.user;
+                
+                showNotification('Login realizado com sucesso!', 'success');
+                updateAuthUI();
+                showSection('dashboard');
+            } catch (error) {
+                console.error('Login error:', error);
+            }
+        }
+        
+        async function register(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            try {
+                const data = await apiCall('/auth/register', {
+                    method: 'POST',
+                    body: JSON.stringify({ name, email, password })
+                });
+                
+                showNotification('Cadastro realizado com sucesso! Faça login para continuar.', 'success');
+                showSection('login');
+            } catch (error) {
+                console.error('Register error:', error);
+            }
+        }
+        
+        function logout() {
+            authToken = null;
+            currentUser = null;
+            localStorage.removeItem('authToken');
+            updateAuthUI();
+            showSection('dashboard');
+            showNotification('Logout realizado com sucesso!', 'success');
+        }
+        
+        async function loadUserProfile() {
+            try {
+                const data = await apiCall('/auth/me');
+                currentUser = data.user;
+                updateAuthUI();
+            } catch (error) {
+                console.error('Load profile error:', error);
+                logout();
+            }
+        }
+        
+        function updateAuthUI() {
+            const authButtons = document.getElementById('authButtons');
+            const userInfo = document.getElementById('userInfo');
+            const userName = document.getElementById('userName');
+            
+            if (currentUser) {
+                authButtons.classList.add('hidden');
+                userInfo.classList.remove('hidden');
+                userName.textContent = currentUser.name;
+            } else {
+                authButtons.classList.remove('hidden');
+                userInfo.classList.add('hidden');
+            }
+        }
+        
+        // Dashboard
+        async function loadDashboard() {
+            try {
+                const [booksData, loansData, reservationsData] = await Promise.all([
+                    apiCall('/books?limit=100'),
+                    authToken ? apiCall('/loans') : Promise.resolve({ data: [] }),
+                    authToken ? apiCall('/reservations/my') : Promise.resolve({ data: [] })
+                ]);
+                
+                // Update stats - CORRIGIDO para usar a estrutura correta da API
+                document.getElementById('totalBooks').textContent = booksData.pagination?.total || 0;
+                document.getElementById('availableBooks').textContent = booksData.data?.filter(b => b.copiesAvailable > 0).length || 0;
+                document.getElementById('activeLoans').textContent = loansData.data?.filter(l => !l.returnDate).length || 0;
+                document.getElementById('pendingReservations').textContent = reservationsData.data?.filter(r => r.status === 'PENDING').length || 0;
+                
+                // Load featured books
+                loadFeaturedBooks(booksData.data?.slice(0, 6) || []);
+            } catch (error) {
+                console.error('Dashboard error:', error);
+            }
+        }
+        
+        function loadFeaturedBooks(books) {
+            const container = document.getElementById('featuredBooks');
+            container.innerHTML = books.map(book => createBookCard(book)).join('');
+        }
+        
+        // Books
+        async function loadBooks() {
+            try {
+                const data = await apiCall('/books?limit=50');
+                const container = document.getElementById('booksGrid');
+                container.innerHTML = data.data.map(book => createBookCard(book)).join('');
+            } catch (error) {
+                console.error('Load books error:', error);
+            }
+        }
+        
+        async function searchBooks(event) {
+            event.preventDefault();
+            const query = document.getElementById('searchInput').value;
+            
+            try {
+                const data = await apiCall(`/books?search=${encodeURIComponent(query)}&limit=50`);
+                const container = document.getElementById('booksGrid');
+                container.innerHTML = data.data.map(book => createBookCard(book)).join('');
+            } catch (error) {
+                console.error('Search books error:', error);
+            }
+        }
+        
+        function createBookCard(book) {
+            const isAvailable = book.copiesAvailable > 0;
+            const statusClass = isAvailable ? 'status-available' : 'status-unavailable';
+            const statusText = isAvailable ? 'Disponível' : 'Indisponível';
+            
+            return `
+                <div class="book-card">
+                    <div class="book-cover">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="book-info">
+                        <h3 class="book-title">${book.title}</h3>
+                        <p class="book-author">${book.authors}</p>
+                        <div class="book-status">
+                            <span class="status-badge ${statusClass}">${statusText}</span>
+                            <span>${book.copiesAvailable}/${book.copiesTotal} cópias</span>
+                        </div>
+                        <div class="book-actions">
+                            ${isAvailable ? 
+                                `<button class="btn btn-primary btn-sm" onclick="borrowBook('${book.id}')">
+                                    <i class="fas fa-handshake"></i> Emprestar
+                                </button>` :
+                                `<button class="btn btn-outline btn-sm" onclick="reserveBook('${book.id}')">
+                                    <i class="fas fa-clock"></i> Reservar
+                                </button>`
+                            }
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Loans
+        async function loadLoans() {
+            if (!authToken) {
+                document.getElementById('loansContent').innerHTML = '<p>Faça login para ver seus empréstimos.</p>';
+                return;
+            }
+            
+            try {
+                const data = await apiCall('/loans');
+                const container = document.getElementById('loansContent');
+                
+                if (data.data.length === 0) {
+                    container.innerHTML = '<p>Você não possui empréstimos ativos.</p>';
+                    return;
+                }
+                
+                container.innerHTML = data.data.map(loan => createLoanCard(loan)).join('');
+            } catch (error) {
+                console.error('Load loans error:', error);
+            }
+        }
+        
+        function createLoanCard(loan) {
+            const isReturned = loan.returnDate;
+            const isOverdue = !isReturned && new Date(loan.dueDate) < new Date();
+            
+            return `
+                <div class="book-card">
+                    <div class="book-info">
+                        <h3 class="book-title">${loan.book.title}</h3>
+                        <p class="book-author">${loan.book.authors}</p>
+                        <div class="book-status">
+                            <span class="status-badge ${isReturned ? 'status-available' : isOverdue ? 'status-unavailable' : 'status-available'}">
+                                ${isReturned ? 'Devolvido' : isOverdue ? 'Atrasado' : 'Ativo'}
+                            </span>
+                        </div>
+                        <p>Emprestado em: ${new Date(loan.startDate).toLocaleDateString()}</p>
+                        <p>Devolução: ${new Date(loan.dueDate).toLocaleDateString()}</p>
+                        ${!isReturned && !isOverdue ? 
+                            `<button class="btn btn-primary btn-sm" onclick="renewLoan('${loan.id}')">
+                                <i class="fas fa-sync"></i> Renovar
+                            </button>` : ''
+                        }
+                        ${!isReturned ? 
+                            `<button class="btn btn-outline btn-sm" onclick="returnLoan('${loan.id}')">
+                                <i class="fas fa-undo"></i> Devolver
+                            </button>` : ''
+                        }
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Reservations
+        async function loadReservations() {
+            if (!authToken) {
+                document.getElementById('reservationsContent').innerHTML = '<p>Faça login para ver suas reservas.</p>';
+                return;
+            }
+            
+            try {
+                const data = await apiCall('/reservations/my');
+                const container = document.getElementById('reservationsContent');
+                
+                if (data.data.length === 0) {
+                    container.innerHTML = '<p>Você não possui reservas ativas.</p>';
+                    return;
+                }
+                
+                container.innerHTML = data.data.map(reservation => createReservationCard(reservation)).join('');
+            } catch (error) {
+                console.error('Load reservations error:', error);
+            }
+        }
+        
+        function createReservationCard(reservation) {
+            return `
+                <div class="book-card">
+                    <div class="book-info">
+                        <h3 class="book-title">${reservation.book.title}</h3>
+                        <p class="book-author">${reservation.book.authors}</p>
+                        <div class="book-status">
+                            <span class="status-badge ${reservation.status === 'PENDING' ? 'status-available' : 'status-unavailable'}">
+                                ${reservation.status}
+                            </span>
+                        </div>
+                        <p>Posição na fila: ${reservation.position}</p>
+                        <p>Reservado em: ${new Date(reservation.createdAt).toLocaleDateString()}</p>
+                        <button class="btn btn-outline btn-sm" onclick="cancelReservation('${reservation.id}')">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // Profile
+        function loadProfile() {
+            if (!currentUser) {
+                document.getElementById('profileContent').innerHTML = '<p>Faça login para ver seu perfil.</p>';
+                return;
+            }
+            
+            const container = document.getElementById('profileContent');
+            container.innerHTML = `
+                <div style="max-width: 400px; margin: 0 auto;">
+                    <div class="form-group">
+                        <label class="form-label">Nome</label>
+                        <input type="text" class="form-input" value="${currentUser.name}" id="profileName">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-input" value="${currentUser.email}" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Usuário</label>
+                        <input type="text" class="form-input" value="${currentUser.role}" readonly>
+                    </div>
+                    <button class="btn btn-primary" onclick="updateProfile()">
+                        <i class="fas fa-save"></i> Atualizar Perfil
+                    </button>
+                </div>
+            `;
+        }
+        
+        // Actions
+        async function borrowBook(bookId) {
+            if (!authToken) {
+                showNotification('Faça login para emprestar livros.', 'warning');
+                return;
+            }
+            
+            try {
+                await apiCall('/loans', {
+                    method: 'POST',
+                    body: JSON.stringify({ bookId })
+                });
+                
+                showNotification('Livro emprestado com sucesso!', 'success');
+                loadBooks();
+                loadDashboard();
+            } catch (error) {
+                console.error('Borrow error:', error);
+            }
+        }
+        
+        async function reserveBook(bookId) {
+            if (!authToken) {
+                showNotification('Faça login para reservar livros.', 'warning');
+                return;
+            }
+            
+            try {
+                await apiCall('/reservations', {
+                    method: 'POST',
+                    body: JSON.stringify({ bookId })
+                });
+                
+                showNotification('Livro reservado com sucesso!', 'success');
+                loadBooks();
+                loadDashboard();
+            } catch (error) {
+                console.error('Reserve error:', error);
+            }
+        }
+        
+        async function returnLoan(loanId) {
+            try {
+                await apiCall(`/loans/${loanId}/return`, { method: 'PATCH' });
+                showNotification('Livro devolvido com sucesso!', 'success');
+                loadLoans();
+                loadDashboard();
+            } catch (error) {
+                console.error('Return error:', error);
+            }
+        }
+        
+        async function renewLoan(loanId) {
+            try {
+                await apiCall(`/loans/${loanId}/renew`, { method: 'POST' });
+                showNotification('Empréstimo renovado com sucesso!', 'success');
+                loadLoans();
+            } catch (error) {
+                console.error('Renew error:', error);
+            }
+        }
+        
+        async function cancelReservation(reservationId) {
+            try {
+                await apiCall(`/reservations/${reservationId}`, { method: 'DELETE' });
+                showNotification('Reserva cancelada com sucesso!', 'success');
+                loadReservations();
+                loadDashboard();
+            } catch (error) {
+                console.error('Cancel reservation error:', error);
+            }
+        }
+        
+        async function updateProfile() {
+            const name = document.getElementById('profileName').value;
+            
+            try {
+                await apiCall('/users/me', {
+                    method: 'PATCH',
+                    body: JSON.stringify({ name })
+                });
+                
+                currentUser.name = name;
+                updateAuthUI();
+                showNotification('Perfil atualizado com sucesso!', 'success');
+            } catch (error) {
+                console.error('Update profile error:', error);
+            }
+        }
+        
+        // Notifications
+        function showNotification(message, type = 'success') {
+            const container = document.getElementById('notificationContainer');
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            container.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => notification.classList.add('show'), 100);
+            
+            // Remove notification
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => container.removeChild(notification), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
