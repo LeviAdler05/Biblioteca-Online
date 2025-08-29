@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste Simples - Biblioteca Online</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        #booksContainer {
+            margin-top: 20px;
+        }
+        .book-item {
+            background: #e9ecef;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Teste Simples - Biblioteca Online</h1>
+    
+    <div class="test-section">
+        <h2>🔍 Teste de Carregamento de Livros</h2>
+        <button onclick="testLoadBooks()">Carregar Livros</button>
+        <div id="booksContainer"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔍 Teste de Busca</h2>
+        <input type="text" id="searchInput" placeholder="Digite para buscar..." style="padding: 8px; margin-right: 10px;">
+        <button onclick="testSearch()">Buscar</button>
+        <div id="searchResults"></div>
+    </div>
+
+    <script type="module">
+        // Importar módulos para teste
+        import { API } from './frontend/public/api.js';
+        import { UI } from './frontend/public/ui.js';
+        import { State } from './frontend/public/state.js';
+
+        // Tornar disponível globalmente para testes
+        window.testAPI = new API();
+        window.testUI = new UI();
+        window.testState = new State();
+
+        console.log('✅ Módulos carregados com sucesso!');
+        
+        // Função para testar carregamento de livros
+        window.testLoadBooks = async function() {
+            try {
+                console.log('🔍 Testando carregamento de livros...');
+                const response = await window.testAPI.getBooks({ limit: 5 });
+                console.log('📡 Resposta:', response);
+                
+                const container = document.getElementById('booksContainer');
+                if (response && response.data && Array.isArray(response.data)) {
+                    container.innerHTML = response.data.map(book => 
+                        `<div class="book-item">
+                            <strong>${book.title}</strong> por ${book.authors}
+                        </div>`
+                    ).join('');
+                } else {
+                    container.innerHTML = '<div class="result error">❌ Estrutura de resposta inesperada</div>';
+                }
+            } catch (error) {
+                console.error('❌ Erro:', error);
+                document.getElementById('booksContainer').innerHTML = 
+                    `<div class="result error">❌ Erro: ${error.message}</div>`;
+            }
+        };
+
+        // Função para testar busca
+        window.testSearch = async function() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) {
+                alert('Digite algo para buscar');
+                return;
+            }
+
+            try {
+                console.log('🔍 Testando busca com query:', query);
+                const response = await window.testAPI.getBooks({ search: query, limit: 5 });
+                console.log('📡 Resposta da busca:', response);
+                
+                const container = document.getElementById('searchResults');
+                if (response && response.data && Array.isArray(response.data)) {
+                    container.innerHTML = response.data.map(book => 
+                        `<div class="book-item">
+                            <strong>${book.title}</strong> por ${book.authors}
+                        </div>`
+                    ).join('');
+                } else {
+                    container.innerHTML = '<div class="result error">❌ Estrutura de resposta inesperada</div>';
+                }
+            } catch (error) {
+                console.error('❌ Erro na busca:', error);
+                document.getElementById('searchResults').innerHTML = 
+                    `<div class="result error">❌ Erro: ${error.message}</div>`;
+            }
+        };
+
+        // Teste automático ao carregar
+        setTimeout(() => {
+            console.log('🧪 Executando teste automático...');
+            testLoadBooks();
+        }, 1000);
+    </script>
+</body>
+</html>

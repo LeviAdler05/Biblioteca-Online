@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste de Módulos - Biblioteca Online</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .result {
+            background: #f8f9fa;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 4px;
+            border-left: 4px solid #007bff;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Teste de Módulos JavaScript</h1>
+    
+    <div class="test-section">
+        <h2>🔍 Teste de Carregamento de Módulos</h2>
+        <button onclick="testModules()">Testar Módulos</button>
+        <div id="modulesResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🌐 Teste de Conexão com Backend</h2>
+        <button onclick="testBackend()">Testar Backend</button>
+        <div id="backendResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📚 Teste de API de Livros</h2>
+        <button onclick="testBooksAPI()">Testar API Livros</button>
+        <div id="booksResult"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📊 Teste de Métricas</h2>
+        <button onclick="testMetrics()">Testar Métricas</button>
+        <div id="metricsResult"></div>
+    </div>
+
+    <script type="module">
+        // Importar módulos para teste
+        import { API } from './frontend/public/api.js';
+        import { UI } from './frontend/public/ui.js';
+        import { State } from './frontend/public/state.js';
+
+        // Tornar disponível globalmente para testes
+        window.testAPI = new API();
+        window.testUI = new UI();
+        window.testState = new State();
+
+        console.log('✅ Módulos carregados com sucesso!');
+        
+        // Mostrar resultado automático
+        setTimeout(() => {
+            document.getElementById('modulesResult').innerHTML = 
+                '<div class="result success">✅ Todos os módulos carregados com sucesso!</div>';
+        }, 1000);
+    </script>
+
+    <script>
+        function showResult(elementId, message, type = 'info') {
+            const element = document.getElementById(elementId);
+            element.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+
+        async function testBackend() {
+            try {
+                const response = await fetch('http://localhost:3000/health');
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('backendResult', `✅ Backend funcionando! ${data.message}`, 'success');
+                } else {
+                    showResult('backendResult', `⚠️ Backend respondeu com status ${response.status}`, 'error');
+                }
+            } catch (error) {
+                showResult('backendResult', `❌ Erro de conexão: ${error.message}`, 'error');
+            }
+        }
+
+        async function testBooksAPI() {
+            try {
+                const response = await fetch('http://localhost:3000/api/books?limit=1');
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('booksResult', `✅ API de livros funcionando! Encontrados ${data.data?.length || 0} livros`, 'success');
+                } else {
+                    showResult('booksResult', `⚠️ Status: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                showResult('booksResult', `❌ Erro: ${error.message}`, 'error');
+            }
+        }
+
+        async function testMetrics() {
+            try {
+                const response = await fetch('http://localhost:3000/api/books/metrics');
+                if (response.ok) {
+                    const data = await response.json();
+                    showResult('metricsResult', `✅ Métricas funcionando! Total de livros: ${data.data?.totalBooks || 0}`, 'success');
+                } else if (response.status === 404) {
+                    showResult('metricsResult', '⚠️ Rota de métricas não implementada (será calculada localmente)', 'error');
+                } else {
+                    showResult('metricsResult', `⚠️ Status: ${response.status}`, 'error');
+                }
+            } catch (error) {
+                showResult('metricsResult', `❌ Erro: ${error.message}`, 'error');
+            }
+        }
+
+        // Teste automático ao carregar a página
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                testBackend();
+                testBooksAPI();
+                testMetrics();
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

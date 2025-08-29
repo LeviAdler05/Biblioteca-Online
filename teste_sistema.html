@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Teste do Sistema - Biblioteca Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 1rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            padding: 2rem;
+        }
+        
+        h1 {
+            color: #2563eb;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .test-section {
+            margin-bottom: 2rem;
+            padding: 1rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+        }
+        
+        .test-section h3 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+        }
+        
+        .test-result {
+            padding: 0.5rem;
+            margin: 0.5rem 0;
+            border-radius: 0.25rem;
+            font-weight: 500;
+        }
+        
+        .success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+        
+        .error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #fecaca;
+        }
+        
+        .warning {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fde68a;
+        }
+        
+        .btn {
+            background: #2563eb;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 0.25rem;
+            cursor: pointer;
+            margin: 0.25rem;
+        }
+        
+        .btn:hover {
+            background: #1d4ed8;
+        }
+        
+        .status {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 2rem 0;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        
+        .status.success {
+            background: linear-gradient(45deg, #10b981, #059669);
+            color: white;
+        }
+        
+        .status.error {
+            background: linear-gradient(45deg, #ef4444, #dc2626);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Teste do Sistema - Biblioteca Online</h1>
+        
+        <div id="overallStatus" class="status">Testando sistema...</div>
+        
+        <div class="test-section">
+            <h3>🔧 Teste da API Backend</h3>
+            <div id="apiTest"></div>
+            <button class="btn" onclick="testAPI()">Testar API</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>📚 Teste de Livros</h3>
+            <div id="booksTest"></div>
+            <button class="btn" onclick="testBooks()">Testar Livros</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>🔐 Teste de Autenticação</h3>
+            <div id="authTest"></div>
+            <button class="btn" onclick="testAuth()">Testar Login</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>📖 Teste de Empréstimos</h3>
+            <div id="loansTest"></div>
+            <button class="btn" onclick="testLoans()">Testar Empréstimos</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>⏰ Teste de Reservas</h3>
+            <div id="reservationsTest"></div>
+            <button class="btn" onclick="testReservations()">Testar Reservas</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>🌐 Teste de Frontend</h3>
+            <div id="frontendTest"></div>
+            <button class="btn" onclick="testFrontend()">Testar Frontend</button>
+        </div>
+        
+        <div class="test-section">
+            <h3>🚀 Teste Completo</h3>
+            <div id="completeTest"></div>
+            <button class="btn" onclick="runCompleteTest()">Executar Teste Completo</button>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api';
+        let authToken = null;
+        
+        function addResult(containerId, message, type = 'success') {
+            const container = document.getElementById(containerId);
+            const div = document.createElement('div');
+            div.className = `test-result ${type}`;
+            div.textContent = message;
+            container.appendChild(div);
+        }
+        
+        function clearResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+        
+        async function apiCall(endpoint, options = {}) {
+            const url = `${API_BASE}${endpoint}`;
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(authToken && { 'Authorization': `Bearer ${authToken}` })
+                },
+                ...options
+            };
+            
+            try {
+                const response = await fetch(url, config);
+                const data = await response.json();
+                
+                if (!response.ok) {
+                    throw new Error(data.message || 'Erro na requisição');
+                }
+                
+                return data;
+            } catch (error) {
+                throw error;
+            }
+        }
+        
+        async function testAPI() {
+            clearResults('apiTest');
+            
+            try {
+                // Teste do health check
+                const healthResponse = await fetch('http://localhost:3000/health');
+                if (healthResponse.ok) {
+                    addResult('apiTest', '✅ Health check funcionando');
+                } else {
+                    addResult('apiTest', '❌ Health check falhou', 'error');
+                }
+                
+                // Teste da documentação
+                const docsResponse = await fetch('http://localhost:3000/api-docs');
+                if (docsResponse.ok) {
+                    addResult('apiTest', '✅ Documentação da API acessível');
+                } else {
+                    addResult('apiTest', '❌ Documentação da API não acessível', 'error');
+                }
+                
+            } catch (error) {
+                addResult('apiTest', `❌ Erro no teste da API: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testBooks() {
+            clearResults('booksTest');
+            
+            try {
+                const data = await apiCall('/books?limit=5');
+                
+                if (data.success && data.data) {
+                    addResult('booksTest', `✅ Livros carregados: ${data.data.length} encontrados`);
+                    
+                    if (data.pagination) {
+                        addResult('booksTest', `✅ Paginação funcionando: ${data.pagination.total} total`);
+                    }
+                    
+                    // Teste de busca
+                    const searchData = await apiCall('/books?search=Grande&limit=5');
+                    if (searchData.success) {
+                        addResult('booksTest', `✅ Busca funcionando: ${searchData.data.length} resultados`);
+                    }
+                } else {
+                    addResult('booksTest', '❌ Estrutura de resposta inválida', 'error');
+                }
+                
+            } catch (error) {
+                addResult('booksTest', `❌ Erro no teste de livros: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testAuth() {
+            clearResults('authTest');
+            
+            try {
+                // Teste de login
+                const loginData = await apiCall('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        email: 'admin@biblioteca.com',
+                        password: 'admin123'
+                    })
+                });
+                
+                if (loginData.success && loginData.token) {
+                    authToken = loginData.token;
+                    addResult('authTest', '✅ Login funcionando');
+                    
+                    // Teste de perfil
+                    const profileData = await apiCall('/auth/me');
+                    if (profileData.success && profileData.user) {
+                        addResult('authTest', `✅ Perfil carregado: ${profileData.user.name}`);
+                    }
+                } else {
+                    addResult('authTest', '❌ Login falhou', 'error');
+                }
+                
+            } catch (error) {
+                addResult('authTest', `❌ Erro no teste de autenticação: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testLoans() {
+            clearResults('loansTest');
+            
+            if (!authToken) {
+                addResult('loansTest', '⚠️ Faça login primeiro', 'warning');
+                return;
+            }
+            
+            try {
+                const data = await apiCall('/loans');
+                
+                if (data.success) {
+                    addResult('loansTest', `✅ Empréstimos carregados: ${data.data.length} encontrados`);
+                } else {
+                    addResult('loansTest', '❌ Erro ao carregar empréstimos', 'error');
+                }
+                
+            } catch (error) {
+                addResult('loansTest', `❌ Erro no teste de empréstimos: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testReservations() {
+            clearResults('reservationsTest');
+            
+            if (!authToken) {
+                addResult('reservationsTest', '⚠️ Faça login primeiro', 'warning');
+                return;
+            }
+            
+            try {
+                const data = await apiCall('/reservations/my');
+                
+                if (data.success) {
+                    addResult('reservationsTest', `✅ Reservas carregadas: ${data.data.length} encontradas`);
+                } else {
+                    addResult('reservationsTest', '❌ Erro ao carregar reservas', 'error');
+                }
+                
+            } catch (error) {
+                addResult('reservationsTest', `❌ Erro no teste de reservas: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testFrontend() {
+            clearResults('frontendTest');
+            
+            try {
+                // Teste se o frontend está acessível
+                const response = await fetch('http://localhost:3001/biblioteca.html');
+                if (response.ok) {
+                    addResult('frontendTest', '✅ Frontend acessível');
+                } else {
+                    addResult('frontendTest', '❌ Frontend não acessível', 'error');
+                }
+                
+                // Teste de CORS
+                const corsTest = await fetch(`${API_BASE}/books?limit=1`);
+                if (corsTest.ok) {
+                    addResult('frontendTest', '✅ CORS configurado corretamente');
+                } else {
+                    addResult('frontendTest', '❌ Problema com CORS', 'error');
+                }
+                
+            } catch (error) {
+                addResult('frontendTest', `❌ Erro no teste do frontend: ${error.message}`, 'error');
+            }
+        }
+        
+        async function runCompleteTest() {
+            clearResults('completeTest');
+            const statusDiv = document.getElementById('overallStatus');
+            statusDiv.textContent = 'Executando testes...';
+            statusDiv.className = 'status';
+            
+            let passedTests = 0;
+            let totalTests = 0;
+            
+            try {
+                // Teste 1: API
+                totalTests++;
+                const healthResponse = await fetch('http://localhost:3000/health');
+                if (healthResponse.ok) {
+                    passedTests++;
+                    addResult('completeTest', '✅ API funcionando');
+                } else {
+                    addResult('completeTest', '❌ API não funcionando', 'error');
+                }
+                
+                // Teste 2: Livros
+                totalTests++;
+                const booksData = await apiCall('/books?limit=1');
+                if (booksData.success) {
+                    passedTests++;
+                    addResult('completeTest', '✅ Livros funcionando');
+                } else {
+                    addResult('completeTest', '❌ Livros não funcionando', 'error');
+                }
+                
+                // Teste 3: Autenticação
+                totalTests++;
+                const loginData = await apiCall('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({
+                        email: 'admin@biblioteca.com',
+                        password: 'admin123'
+                    })
+                });
+                if (loginData.success && loginData.token) {
+                    authToken = loginData.token;
+                    passedTests++;
+                    addResult('completeTest', '✅ Autenticação funcionando');
+                } else {
+                    addResult('completeTest', '❌ Autenticação não funcionando', 'error');
+                }
+                
+                // Teste 4: Empréstimos
+                totalTests++;
+                const loansData = await apiCall('/loans');
+                if (loansData.success) {
+                    passedTests++;
+                    addResult('completeTest', '✅ Empréstimos funcionando');
+                } else {
+                    addResult('completeTest', '❌ Empréstimos não funcionando', 'error');
+                }
+                
+                // Teste 5: Reservas
+                totalTests++;
+                const reservationsData = await apiCall('/reservations/my');
+                if (reservationsData.success) {
+                    passedTests++;
+                    addResult('completeTest', '✅ Reservas funcionando');
+                } else {
+                    addResult('completeTest', '❌ Reservas não funcionando', 'error');
+                }
+                
+                // Teste 6: Frontend
+                totalTests++;
+                const frontendResponse = await fetch('http://localhost:3001/biblioteca.html');
+                if (frontendResponse.ok) {
+                    passedTests++;
+                    addResult('completeTest', '✅ Frontend funcionando');
+                } else {
+                    addResult('completeTest', '❌ Frontend não funcionando', 'error');
+                }
+                
+                // Resultado final
+                const successRate = (passedTests / totalTests) * 100;
+                if (successRate >= 80) {
+                    statusDiv.textContent = `🎉 Sistema Funcionando! (${passedTests}/${totalTests} testes passaram)`;
+                    statusDiv.className = 'status success';
+                    addResult('completeTest', `🎯 Taxa de sucesso: ${successRate.toFixed(1)}%`);
+                } else {
+                    statusDiv.textContent = `⚠️ Sistema com Problemas (${passedTests}/${totalTests} testes passaram)`;
+                    statusDiv.className = 'status error';
+                    addResult('completeTest', `⚠️ Taxa de sucesso: ${successRate.toFixed(1)}%`, 'error');
+                }
+                
+            } catch (error) {
+                statusDiv.textContent = '❌ Erro nos testes';
+                statusDiv.className = 'status error';
+                addResult('completeTest', `❌ Erro geral: ${error.message}`, 'error');
+            }
+        }
+        
+        // Executar teste automático ao carregar a página
+        window.addEventListener('load', () => {
+            setTimeout(runCompleteTest, 1000);
+        });
+    </script>
+</body>
+</html>

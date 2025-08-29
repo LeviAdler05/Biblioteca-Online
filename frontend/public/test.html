@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste - Biblioteca Online</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2563eb;
+            text-align: center;
+        }
+        .status {
+            background: #10b981;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .links {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+        .link {
+            background: #2563eb;
+            color: white;
+            padding: 15px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+        .link:hover {
+            background: #1d4ed8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Sistema de Biblioteca Online</h1>
+        
+        <div class="status">
+            ✅ Frontend funcionando corretamente!
+        </div>
+        
+        <p>O sistema de biblioteca online está rodando com sucesso!</p>
+        
+        <div class="links">
+            <a href="http://localhost:3000/api-docs" class="link" target="_blank">
+                📖 Documentação da API
+            </a>
+            <a href="http://localhost:3000/health" class="link" target="_blank">
+                🏥 Health Check
+            </a>
+        </div>
+        
+        <h3>👥 Usuários de Teste:</h3>
+        <ul>
+            <li><strong>Administrador:</strong> admin@biblioteca.com / admin123</li>
+            <li><strong>Membro:</strong> member@biblioteca.com / member123</li>
+        </ul>
+        
+        <h3>🚀 URLs do Sistema:</h3>
+        <ul>
+            <li><strong>Backend API:</strong> http://localhost:3000</li>
+            <li><strong>Frontend:</strong> http://localhost:3001</li>
+            <li><strong>Documentação:</strong> http://localhost:3000/api-docs</li>
+        </ul>
+    </div>
+</body>
+</html>
